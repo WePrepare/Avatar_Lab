@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Interviewer Avatar Lab</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; display: flex; height: 100vh; }
+    #stage { position: relative; flex: 1; }
+    #avatar { position: absolute; inset: 0; }
+    #panel { width: 280px; padding: 16px; background: #1b1b1b; display: flex; flex-direction: column; gap: 10px; }
+    button, select { padding: 8px; font-size: 14px; }
+    #status { font-size: 12px; color: #9ab; white-space: pre-wrap; }
+    #badge { position: absolute; left: 12px; bottom: 12px; font-size: 12px; background: #000a; padding: 4px 8px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div id="stage"><div id="avatar"></div><div id="badge">AI-generated avatar</div></div>
+  <div id="panel">
+    <h3>Avatar Lab</h3>
+    <label>Avatar <select id="preset"></select></label>
+    <textarea id="text" rows="5" placeholder="Type English text for the avatar to say...">Hello, I am your interviewer today. Please tell me about yourself and a project you are proud of.</textarea>
+    <label>Voice <select id="voice"><option>Microsoft Zira Desktop</option><option>Microsoft David Desktop</option></select></label>
+    <button id="speaktext" disabled>Speak this text</button>
+    <button id="speak" disabled>Speak test clip</button>
+    <label>Your audio <input type="file" id="file" accept="audio/*" /></label>
+    <label>Lip offset: <span id="dv">-60</span> ms <input type="range" id="delay" min="-300" max="300" step="10" value="-60" /></label>
+    <label>Mouth opening: <span id="mv">60</span>% <input type="range" id="mouth" min="20" max="100" step="5" value="60" /></label>
+    <div id="status">loading…</div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
