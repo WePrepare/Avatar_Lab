@@ -85,3 +85,7 @@ This project stands on other people's open-source work. Each part keeps its own 
 <sub>A student project. Not affiliated with or endorsed by any project listed above.</sub>
 
 </div>
+
+## The platform's interviewers
+
+All 39 interviewers of the mock interview, made in this lab's look: their talking heads, photos, portraits and the builder are in [`interviewers/`](interviewers/README.md).
