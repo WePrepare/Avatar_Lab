@@ -31,6 +31,16 @@ Open http://localhost:5174. The first run downloads a model of about 400 MB for 
 
 All 39 interviewers of the mock interview, made in this lab's look, are in [`interviewers/`](interviewers/README.md): talking heads, photos, portraits and the builder.
 
+The four mentors of the talk after an interview are in [`mentors/`](mentors/README.md), made the same way.
+
+To give a machine every face (a laptop or the server), copy both sets of heads and stills into Voice_Engine's `Backend/backend_M11_Voice_Engine/faces/` (its `*.zip` files are gitignored, so its git status stays clean):
+
+```sh
+cp interviewers/heads/*.zip mentors/heads/*.zip  ../Voice_Engine/Backend/backend_M11_Voice_Engine/faces/
+```
+
+Voice_Engine's own `main` already carries a photo for all 43 (`faces/*.webp`); only the heads come from here.
+
 ## Licences and credits
 
 Each part keeps its own licence. Keep their copyright and licence notices when sharing their code, and say where you changed it.
