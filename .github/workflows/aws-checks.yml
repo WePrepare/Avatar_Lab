@@ -1,0 +1,32 @@
+name: AWS validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m compileall -q tools
+      - name: Verify avatar archives and image headers
+        run: |
+          python - <<'PY'
+          import pathlib, zipfile
+          root = pathlib.Path(".")
+          archives = list(root.rglob("*.zip"))
+          assert archives, "Missing avatar archives"
+          for path in archives:
+              with zipfile.ZipFile(path) as z:
+                  assert z.namelist() and z.testzip() is None, path
+          for ext, magic in [("png", b"\x89PNG"), ("jpg", b"\xff\xd8"), ("webp", b"RIFF")]:
+              for path in root.rglob("*." + ext):
+                  with path.open("rb") as f:
+                      assert f.read(len(magic)) == magic, path
+          PY
